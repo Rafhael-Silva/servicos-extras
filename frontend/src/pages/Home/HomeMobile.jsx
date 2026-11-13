@@ -1,11 +1,27 @@
+import {
+  Box,
+  Button,
+  Card,
+  Checkbox,
+  FormControlLabel,
+  IconButton,
+  InputAdornment,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
 import { useState, useEffect } from 'react';
 import { startLogin } from '../../features/auth/services/authService';
 import { REMEMBERED_EMAIL_KEY } from '../../constants/constants';
 import { Link, useNavigate } from 'react-router';
 import logoHome from '../../assets/images/ServiçosExtras-1.png';
-import './HomeMobile.css';
-import { EyeIcon, EyeSlashIcon } from '@phosphor-icons/react';
 import toast from 'react-hot-toast';
+import {
+  MdLock,
+  MdPerson,
+  MdVisibility,
+  MdVisibilityOff,
+} from 'react-icons/md';
 
 function HomeMobile() {
   const navigate = useNavigate();
@@ -57,65 +73,175 @@ function HomeMobile() {
   }, []);
 
   return (
-    <div className="home-mobile">
-      <header>
-        <img src={logoHome} alt="Serviços Extras" />
-      </header>
+    <Box
+      sx={{
+        backgroundColor: 'background.default',
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        flexDirection: 'column',
+        textAlign: 'center',
+        justifyContent: 'center',
+        gap: 'clamp(16px, 3vh, 32px)',
+        px: 2,
+        py: 'clamp(16px, 3vh, 32px)',
+      }}
+    >
+      <Box
+        component="header"
+        sx={{
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'center',
+        }}
+      >
+        <Box
+          component="img"
+          src={logoHome}
+          alt="Serviços Extras"
+          sx={{
+            width: '100%',
+            maxWidth: 'clamp(280px, 75vw, 450px)',
+            maxHeight: '35vh',
+            objectFit: 'contain',
+          }}
+        />
+      </Box>
 
-      <main>
-        <form onSubmit={handleSubmit}>
-          <label>
-            <input
-              type="email"
-              name="email"
-              placeholder="E-mail"
-              required
-              value={email}
-              onChange={handleEmailChange}
-            />
-          </label>
-          <label>
-            <div className="password-field">
-              <input
+      <Box component="main" sx={{ width: '100%', maxWidth: '400px' }}>
+        <Card
+          sx={{
+            width: '100%',
+            p: { xs: 2.5, sm: 3.5 },
+            pb: { xs: 5, sm: 6 },
+          }}
+        >
+          <form onSubmit={handleSubmit}>
+            <Stack spacing={2}>
+              <Typography variant="h4" sx={{ pb: 1 }}>
+                Login
+              </Typography>
+              <TextField
+                fullWidth
+                type="email"
+                name="email"
+                placeholder="E-mail"
+                required
+                value={email}
+                onChange={handleEmailChange}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment
+                      position="start"
+                      sx={{ color: 'primary.dark' }}
+                    >
+                      <MdPerson size={22} />
+                    </InputAdornment>
+                  ),
+                }}
+              />
+              <TextField
+                fullWidth
                 type={isPasswordVisible ? 'text' : 'password'}
                 name="password"
                 placeholder="Senha"
                 required
                 value={password}
                 onChange={handlePasswordChange}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment
+                      position="start"
+                      sx={{ color: 'primary.dark' }}
+                    >
+                      <MdLock size={22} />
+                    </InputAdornment>
+                  ),
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        onClick={() => setIsPasswordVisible(!isPasswordVisible)}
+                        edge="end"
+                        sx={{ color: 'primary.dark' }}
+                      >
+                        {isPasswordVisible ? (
+                          <MdVisibility />
+                        ) : (
+                          <MdVisibilityOff />
+                        )}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                }}
               />
-              <button
-                type="button"
-                onClick={() => setIsPasswordVisible(!isPasswordVisible)}
+              <Box
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: 0.5,
+                }}
               >
-                {isPasswordVisible ? <EyeIcon /> : <EyeSlashIcon />}
-              </button>
-            </div>
-          </label>
-          <div className="form-options">
-            <label>
-              <input
-                type="checkbox"
-                name="remember"
-                checked={remember}
-                onChange={handleCheckboxChange}
-              />
-              Lembrar de mim
-            </label>
-            <Link to="/forgot-password">Esqueci minha senha</Link>
-          </div>
-          <button type="submit" className="login-button">
-            Entrar
-          </button>
-          <Link to="/register" className="register-button">
-            Criar conta
-          </Link>
-        </form>
-        <Link to="/about" className="about-link">
+                <FormControlLabel
+                  sx={{ mr: 0 }}
+                  control={
+                    <Checkbox
+                      checked={remember}
+                      onChange={handleCheckboxChange}
+                    />
+                  }
+                  label={
+                    <Typography sx={{ fontSize: '0.8125rem' }}>
+                      Lembrar de mim
+                    </Typography>
+                  }
+                />
+                <Box
+                  component={Link}
+                  to="/forgot-password"
+                  sx={{
+                    color: 'primary.main',
+                    textDecoration: 'none',
+                    fontSize: '0.8125rem',
+                  }}
+                >
+                  Esqueci minha senha
+                </Box>
+              </Box>
+              <Button type="submit" fullWidth variant="contained">
+                Entrar
+              </Button>
+              <Button
+                fullWidth
+                variant="contained"
+                onClick={() => navigate('/register')}
+              >
+                Criar conta
+              </Button>
+            </Stack>
+          </form>
+        </Card>
+      </Box>
+      <Box
+        component="footer"
+        sx={{
+          mt: 'clamp(8px, 2.5vh, 24px)',
+        }}
+      >
+        <Box
+          component={Link}
+          to="/about"
+          sx={{
+            color: 'primary.main',
+            textDecoration: 'none',
+            fontSize: '0.9375rem',
+          }}
+        >
           Conheça a plataforma
-        </Link>
-      </main>
-    </div>
+        </Box>
+      </Box>
+    </Box>
   );
 }
 
