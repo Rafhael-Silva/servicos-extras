@@ -76,6 +76,10 @@ function HomeMobile() {
     <Box
       sx={{
         backgroundColor: 'background.default',
+        backgroundImage: `
+          radial-gradient(circle at 50% 20%, rgba(34, 197, 94, 0.14) 0%, transparent 48%),
+          radial-gradient(circle at 50% 62%, rgba(34, 197, 94, 0.12) 0%, rgba(7, 19, 15, 1) 70%)
+        `,
         minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
@@ -93,6 +97,7 @@ function HomeMobile() {
           width: '100%',
           display: 'flex',
           justifyContent: 'center',
+          mb: 'clamp(24px, 5vh, 48px)',
         }}
       >
         <Box
@@ -104,6 +109,7 @@ function HomeMobile() {
             maxWidth: 'clamp(280px, 75vw, 450px)',
             maxHeight: '35vh',
             objectFit: 'contain',
+            mixBlendMode: 'lighten',
           }}
         />
       </Box>

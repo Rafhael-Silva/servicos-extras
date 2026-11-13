@@ -78,6 +78,10 @@ function HomeDesktop() {
       component="main"
       sx={{
         backgroundColor: 'background.default',
+        backgroundImage: `
+          radial-gradient(circle at 72% 50%, rgba(34, 197, 94, 0.14) 0%, transparent 45%),
+          radial-gradient(circle at 28% 50%, rgba(34, 197, 94, 0.16) 0%, rgba(7, 19, 15, 1) 60%)
+        `,
         minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
@@ -121,7 +125,7 @@ function HomeDesktop() {
               color="text.secondary"
               sx={{
                 maxWidth: '480px',
-                mt: { xs: 1, md: -2 },
+                mt: { xs: 2, md: 3 },
                 px: 1,
               }}
             >
