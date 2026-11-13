@@ -81,19 +81,19 @@ function HomeDesktop() {
         minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
+        justifyContent: 'center',
         py: { xs: 4, md: 2 },
-        px: { xs: 2, md: 4 },
+        px: { xs: 2, sm: 4 },
       }}
     >
       <Grid
         container
-        wrap="nowrap"
         justifyContent="center"
         alignItems="center"
         spacing={{ xs: 2, md: 4 }}
-        sx={{ maxWidth: '1400px', mx: 'auto' }}
+        sx={{ maxWidth: '1400px', mx: 'auto', width: '100%' }}
       >
-        <Grid item xs={6} lg={7}>
+        <Grid item xs={12} md={6} lg={7}>
           <Box
             sx={{
               display: 'flex',
@@ -108,8 +108,11 @@ function HomeDesktop() {
               alt="Serviços Extras"
               sx={{
                 width: '100%',
-                maxWidth: 'clamp(260px, 45vw, 850px)',
-                maxHeight: '50vh',
+                maxWidth: {
+                  xs: 'clamp(300px, 60vw, 520px)',
+                  md: 'clamp(400px, 48vw, 850px)',
+                },
+                maxHeight: { xs: '35vh', md: '60vh' },
                 objectFit: 'contain',
               }}
             />
@@ -125,7 +128,11 @@ function HomeDesktop() {
               Uma plataforma que conecta candidatos e recrutadores a
               oportunidades de serviços extras.
               <br />
-              <Box component={Link} to="/about" sx={{ color: 'primary.main' }}>
+              <Box
+                component={Link}
+                to="/about"
+                sx={{ color: 'primary.main', textDecoration: 'none' }}
+              >
                 Saiba mais
               </Box>
             </Typography>
@@ -134,7 +141,8 @@ function HomeDesktop() {
 
         <Grid
           item
-          xs={6}
+          xs={12}
+          md={6}
           lg={5}
           sx={{
             display: 'flex',
@@ -144,19 +152,19 @@ function HomeDesktop() {
           <Card
             sx={{
               width: '100%',
-              maxWidth: '400px',
-              p: { xs: 2, sm: 3, md: 4 },
-              ml: { md: -7 },
+              maxWidth: { xs: '440px', md: '400px' },
+              p: { xs: 2, sm: 4 },
+              pb: { xs: 5, md: 4 },
+              ml: { xs: 0, lg: -7 },
             }}
           >
             <form onSubmit={handleSubmit}>
               <Stack spacing={2}>
                 <Typography
-                  variant="h2"
+                  variant="h4"
                   align="center"
                   sx={{
                     pb: { xs: 1, md: 2 },
-                    fontSize: { xs: '1.75rem', md: '2rem' },
                   }}
                 >
                   Login
@@ -232,7 +240,7 @@ function HomeDesktop() {
                         onChange={handleCheckboxChange}
                       />
                     }
-                    label="Lembra de mim"
+                    label="Lembrar de mim"
                   />
                   <Box
                     component={Link}
