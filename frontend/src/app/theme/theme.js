@@ -42,12 +42,12 @@ const theme = createTheme({
 
     body1: {
       fontSize: '1rem',
-      lineHeight: 1.5,
+      lineHeight: 1.3,
     },
 
     body2: {
       fontSize: '0.875rem',
-      lineHeight: 1.5,
+      lineHeight: 1.3,
     },
 
     h1: {
@@ -71,7 +71,7 @@ const theme = createTheme({
     h4: {
       fontSize: '1.5rem',
       fontWeight: 700,
-      lineHeight: 1.2,
+      lineHeight: 1.1,
     },
 
     h5: {
@@ -89,25 +89,25 @@ const theme = createTheme({
     subtitle1: {
       fontSize: '1rem',
       fontWeight: 500,
-      lineHeight: 1.5,
+      lineHeight: 1.3,
     },
 
     subtitle2: {
       fontSize: '0.875rem',
       fontWeight: 500,
-      lineHeight: 1.5,
+      lineHeight: 1.3,
     },
 
     button: {
       fontSize: '0.875rem',
       fontWeight: 500,
-      lineHeight: 1.5,
+      lineHeight: 1.3,
       textTransform: 'none',
     },
 
     caption: {
       fontSize: '0.75rem',
-      lineHeight: 1.4,
+      lineHeight: 1.3,
     },
   },
   shape: {

@@ -22,6 +22,8 @@ import {
   MdLock,
   MdVisibilityOff,
   MdVisibility,
+  MdPersonAdd,
+  MdLogin,
 } from 'react-icons/md';
 
 function HomeDesktop() {
@@ -258,12 +260,20 @@ function HomeDesktop() {
                     Esqueci minha senha
                   </Box>
                 </Box>
-                <Button type="submit" fullWidth variant="contained">
+                <Button
+                  type="submit"
+                  fullWidth
+                  startIcon={<MdLogin size={20} />}
+                  variant="contained"
+                  sx={{ fontWeight: 'bold' }}
+                >
                   Entrar
                 </Button>
                 <Button
                   fullWidth
-                  variant="contained"
+                  startIcon={<MdPersonAdd size={20} />}
+                  variant="outlined"
+                  sx={{ fontWeight: 'bold' }}
                   onClick={() => navigate('/register')}
                 >
                   Criar conta

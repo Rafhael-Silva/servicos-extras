@@ -18,7 +18,9 @@ import logoHome from '../../assets/images/ServiçosExtras-1.png';
 import toast from 'react-hot-toast';
 import {
   MdLock,
+  MdLogin,
   MdPerson,
+  MdPersonAdd,
   MdVisibility,
   MdVisibilityOff,
 } from 'react-icons/md';
@@ -114,12 +116,15 @@ function HomeMobile() {
         />
       </Box>
 
-      <Box component="main" sx={{ width: '100%', maxWidth: '400px' }}>
+      <Box
+        component="main"
+        sx={{ width: '100%', maxWidth: '400px', px: { xs: 2, sm: 2 } }}
+      >
         <Card
           sx={{
             width: '100%',
             p: { xs: 2.5, sm: 3.5 },
-            pb: { xs: 5, sm: 6 },
+            pb: { xs: 6, sm: 6 },
           }}
         >
           <form onSubmit={handleSubmit}>
@@ -215,12 +220,20 @@ function HomeMobile() {
                   Esqueci minha senha
                 </Box>
               </Box>
-              <Button type="submit" fullWidth variant="contained">
+              <Button
+                type="submit"
+                fullWidth
+                startIcon={<MdLogin size={20} />}
+                variant="contained"
+                sx={{ fontWeight: 'bold' }}
+              >
                 Entrar
               </Button>
               <Button
                 fullWidth
-                variant="contained"
+                startIcon={<MdPersonAdd size={20} />}
+                variant="outlined"
+                sx={{ fontWeight: 'bold' }}
                 onClick={() => navigate('/register')}
               >
                 Criar conta
