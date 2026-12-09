@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 
 const MaskedCnpjInput = forwardRef((props, ref) => {
-  const { onChange, onBlur, name } = props;
+  const { onChange, onBlur, name, id, className, placeholder } = props;
 
   const handleChange = (event) => {
     const rawValue = event.target.value;
@@ -22,12 +22,13 @@ const MaskedCnpjInput = forwardRef((props, ref) => {
   return (
     <input
       type="text"
-      id="cnpj"
-      placeholder="00.000.000/0000-00"
+      id={id}
+      placeholder={placeholder}
       name={name}
       onChange={handleChange}
       onBlur={onBlur}
       ref={ref}
+      className={className}
     />
   );
 });

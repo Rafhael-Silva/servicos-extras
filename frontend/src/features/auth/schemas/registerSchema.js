@@ -61,13 +61,13 @@ const registerSchema = z
       .regex(/(?=.*\d)/, {
         message: 'A senha deve conter pelo menos um número.',
       }),
-    confirmPassword: z.string({
+    confirmPassword: z.string().min(1, {
       message: 'O campo confirmação de senha é obrigatório.',
     }),
     birthDate: z
       .string({ message: 'O campo data de nascimento é obrigatório.' })
       .regex(/^\d{4}-\d{2}-\d{2}$/, {
-        message: 'Informe uma data com formato válido (AAAA-MM-DD).',
+        message: 'Informe uma data de nascimento válida.',
       })
       .refine(
         (birthDate) => {

@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 
 const MaskedCpfInput = forwardRef((props, ref) => {
-  const { onChange, onBlur, name } = props;
+  const { onChange, onBlur, name, className, placeholder, id } = props;
 
   const handleChange = (event) => {
     const rawValue = event.target.value;
@@ -20,13 +20,14 @@ const MaskedCpfInput = forwardRef((props, ref) => {
 
   return (
     <input
+      id={id}
       type="text"
-      id="cpf"
-      placeholder="000.000.000-00"
       name={name}
       onChange={handleChange}
       onBlur={onBlur}
       ref={ref}
+      className={className}
+      placeholder={placeholder}
     />
   );
 });
