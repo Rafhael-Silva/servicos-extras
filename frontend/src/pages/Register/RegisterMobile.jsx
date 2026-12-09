@@ -1,15 +1,40 @@
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router';
+import {
+  Box,
+  Button,
+  Card,
+  Checkbox,
+  FormControl,
+  FormControlLabel,
+  FormHelperText,
+  IconButton,
+  InputAdornment,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { register as registerUser } from '../../features/auth/services/authService';
 import registerSchema from '../../features/auth/schemas/registerSchema';
 import MaskedCpfInput from '../../components/form/MaskedCpfInput';
 import MaskedCnpjInput from '../../components/form/MaskedCnpjInput';
-import logoHome from '../../assets/images/ServiçosExtras-1.png';
-import './RegisterMobile.css';
+import logoMaos from '../../assets/images/ServiçosExtrasMaos.png';
 import toast from 'react-hot-toast';
-import { EyeIcon, EyeSlashIcon } from '@phosphor-icons/react';
 import { useState, useEffect } from 'react';
+import {
+  MdArrowBack,
+  MdDateRange,
+  MdEmail,
+  MdLock,
+  MdLockOpen,
+  MdPerson,
+  MdPersonAdd,
+  MdStore,
+  MdVisibility,
+  MdVisibilityOff,
+} from 'react-icons/md';
+import { FaIdCard } from 'react-icons/fa';
 
 function RegisterMobile() {
   const navigate = useNavigate();
@@ -21,6 +46,7 @@ function RegisterMobile() {
     handleSubmit,
     watch,
     resetField,
+    setValue,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(registerSchema),
@@ -54,163 +80,502 @@ function RegisterMobile() {
   };
 
   return (
-    <div className="register-mobile">
-      <header>
-        <img src={logoHome} alt="Serviços Extras" />
-      </header>
-      <main>
-        <h1 className="register-title">Criar sua conta</h1>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <label htmlFor="name">
-            Nome Completo
-            <input
-              type="text"
-              id="name"
-              placeholder="Nome"
-              required
-              {...register('name')}
-            />
-            {errors.name && (
-              <span className="field-error">{errors.name.message}</span>
-            )}
-          </label>
+    <Box
+      sx={{
+        backgroundColor: 'background.default',
+        minHeight: '100dvh',
+        width: '100%',
+        overflowX: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
+      <Box
+        component="header"
+        sx={{
+          display: 'flex',
+          width: '100%',
+          justifyContent: 'center',
+          borderBottom: '2px solid',
+          borderColor: 'primary.main',
+        }}
+      >
+        <Box
+          sx={{
+            display: 'flex',
+            width: '100%',
+            maxWidth: '750px',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            boxSizing: 'border-box',
+            px: { xs: 4, sm: 8 },
+            py: 0.75,
+          }}
+        >
+          <Box
+            component="img"
+            src={logoMaos}
+            alt="Serviços Extras"
+            sx={{
+              width: 'auto',
+              height: { xs: '55px', sm: '60px', md: '65px' },
+              flexShrink: 0,
+              objectFit: 'contain',
+              mixBlendMode: 'lighten',
+            }}
+          />
+          <Button
+            variant="outlined"
+            sx={{
+              fontWeight: 'bold',
+              color: 'white',
+              flexShrink: 0,
+              minHeight: '40px',
+            }}
+            startIcon={<MdArrowBack size={18} color="#22C55E" />}
+            onClick={() => navigate('/home')}
+          >
+            Voltar
+          </Button>
+        </Box>
+      </Box>
 
-          <label htmlFor="accountType">
-            Tipo de Conta
-            <select id="accountType" required {...register('accountType')}>
-              <option value="" disabled>
-                Selecione o tipo de conta
-              </option>
-              <option value="PERSON">Pessoa Física</option>
-              <option value="COMPANY">Pessoa Jurídica</option>
-            </select>
-            {errors.accountType && (
-              <span className="field-error">{errors.accountType.message}</span>
-            )}
-          </label>
+      <Box
+        component="main"
+        sx={{
+          width: '100%',
+          maxWidth: '750px',
+          mx: 'auto',
+          px: { xs: 4, sm: 8 },
+          pt: { xs: 2.5, sm: 4 },
+          pb: { xs: 4, sm: 5 },
+          boxSizing: 'border-box',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: 2,
+        }}
+      >
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            textAlign: 'center',
+          }}
+        >
+          <Typography
+            variant="h2"
+            sx={{
+              color: 'white',
+              lineHeight: 1.2,
+              mb: -0.4,
+            }}
+          >
+            Crie sua{' '}
+            <Box component="span" sx={{ color: 'primary.main' }}>
+              conta
+            </Box>
+          </Typography>
+          <Box
+            sx={{
+              width: '100%',
+              maxWidth: '230px',
+              border: '1px solid',
+              borderColor: 'primary.main',
+            }}
+          />
+          <Typography
+            sx={{
+              m: 0,
+              fontSize: '0.9rem',
+              color: 'text.secondary',
+            }}
+          >
+            Selecione seu perfil e preencha seus dados
+          </Typography>
+        </Box>
 
-          {accountType === 'PERSON' && (
-            <label htmlFor="cpf">
-              CPF
-              <MaskedCpfInput {...register('cpf')} />
-              {errors.cpf && (
-                <span className="field-error">{errors.cpf.message}</span>
-              )}
-            </label>
+        <Box sx={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
+          <Box
+            sx={{
+              width: '100%',
+              border: '1px solid',
+              borderRadius: 3,
+              borderColor: 'primary.dark',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 0.5,
+              p: 0.5,
+              boxSizing: 'border-box',
+              mt: 1,
+            }}
+          >
+            <Button
+              fullWidth
+              variant={accountType === 'PERSON' ? 'contained' : 'text'}
+              onClick={() =>
+                setValue('accountType', 'PERSON', { shouldValidate: true })
+              }
+              sx={{
+                borderRadius: 3,
+                fontWeight: 'bold',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              Quero Trabalhar
+            </Button>
+            <Button
+              fullWidth
+              variant={accountType === 'COMPANY' ? 'contained' : 'text'}
+              onClick={() =>
+                setValue('accountType', 'COMPANY', { shouldValidate: true })
+              }
+              sx={{
+                borderRadius: 3,
+                fontWeight: 'bold',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              Quero Contratar
+            </Button>
+          </Box>
+          {errors.accountType && (
+            <FormHelperText error>{errors.accountType?.message}</FormHelperText>
           )}
+        </Box>
 
-          {accountType === 'COMPANY' && (
-            <label htmlFor="cnpj">
-              CNPJ
-              <MaskedCnpjInput {...register('cnpj')} />
-              {errors.cnpj && (
-                <span className="field-error">{errors.cnpj.message}</span>
+        <Card
+          sx={{
+            width: '100%',
+            boxSizing: 'border-box',
+            p: { xs: 2, sm: 3 },
+            border: 1,
+            borderColor: 'primary.main',
+          }}
+        >
+          <Box component="form" onSubmit={handleSubmit(onSubmit)}>
+            <Stack spacing={1.25}>
+              <Typography component="label" htmlFor="name" color="white">
+                Nome completo
+              </Typography>
+              <TextField
+                id="name"
+                fullWidth
+                size="small"
+                type="text"
+                name="name"
+                placeholder="Nome completo"
+                required
+                {...register('name')}
+                error={!!errors.name}
+                helperText={errors.name?.message}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment
+                      position="start"
+                      sx={{ color: 'primary.dark' }}
+                    >
+                      <MdPerson size={20} color="#22C55E" />
+                    </InputAdornment>
+                  ),
+                }}
+              />
+
+              <Typography component="label" htmlFor="email" color="white">
+                E-mail
+              </Typography>
+              <TextField
+                id="email"
+                fullWidth
+                type="email"
+                name="email"
+                placeholder="email@exemplo.com"
+                required
+                {...register('email')}
+                error={!!errors.email}
+                helperText={errors.email?.message}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment
+                      position="start"
+                      sx={{ color: 'primary.dark' }}
+                    >
+                      <MdEmail size={20} color="#22C55E" />
+                    </InputAdornment>
+                  ),
+                }}
+              />
+
+              <Typography component="label" htmlFor="birthDate" color="white">
+                Data de nascimento
+              </Typography>
+              <TextField
+                id="birthDate"
+                fullWidth
+                type="date"
+                name="birthDate"
+                required
+                {...register('birthDate')}
+                error={!!errors.birthDate}
+                helperText={errors.birthDate?.message}
+                sx={{
+                  '& input::-webkit-calendar-picker-indicator': {
+                    marginRight: '12px',
+                    cursor: 'pointer',
+                    display: 'none',
+                  },
+                  '& input:required:invalid::-webkit-datetime-edit': {
+                    color: '#9e9e9e',
+                  },
+                }}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment
+                      position="start"
+                      sx={{ color: 'primary.dark' }}
+                    >
+                      <MdDateRange size={20} color="#22C55E" />
+                    </InputAdornment>
+                  ),
+                }}
+              />
+              {accountType === 'PERSON' && (
+                <>
+                  <Typography component="label" htmlFor="cpf" color="white">
+                    CPF
+                  </Typography>
+                  <TextField
+                    id="cpf"
+                    type="text"
+                    fullWidth
+                    name="cpf"
+                    placeholder="000.000.000-00"
+                    {...register('cpf')}
+                    error={!!errors.cpf}
+                    helperText={errors.cpf?.message}
+                    InputProps={{
+                      inputComponent: MaskedCpfInput,
+                      inputMode: 'numeric',
+                      startAdornment: (
+                        <InputAdornment
+                          position="start"
+                          sx={{ color: 'primary.dark' }}
+                        >
+                          <FaIdCard size={19} color="#22C55E" />
+                        </InputAdornment>
+                      ),
+                    }}
+                  />
+                </>
               )}
-            </label>
-          )}
 
-          <label htmlFor="email">
-            E-mail
-            <input
-              type="email"
-              id="email"
-              placeholder="E-mail"
-              required
-              {...register('email')}
-            />
-            {errors.email && (
-              <span className="field-error">{errors.email.message}</span>
-            )}
-          </label>
+              {accountType === 'COMPANY' && (
+                <>
+                  <Typography component="label" htmlFor="cnpj" color="white">
+                    CNPJ
+                  </Typography>
+                  <TextField
+                    fullWidth
+                    id="cnpj"
+                    type="text"
+                    name="cnpj"
+                    placeholder="00.000.000/0000-00"
+                    {...register('cnpj')}
+                    error={!!errors.cnpj}
+                    helperText={errors.cnpj?.message}
+                    InputProps={{
+                      inputComponent: MaskedCnpjInput,
+                      inputMode: 'numeric',
+                      startAdornment: (
+                        <InputAdornment
+                          position="start"
+                          sx={{ color: 'primary.dark' }}
+                        >
+                          <MdStore size={21} color="#22C55E" />
+                        </InputAdornment>
+                      ),
+                    }}
+                  />
+                </>
+              )}
 
-          <label htmlFor="birthDate">
-            Data de Nascimento
-            <input
-              type="date"
-              id="birthDate"
-              required
-              {...register('birthDate')}
-            />
-            {errors.birthDate && (
-              <span className="field-error">{errors.birthDate.message}</span>
-            )}
-          </label>
-
-          <label htmlFor="password">
-            Senha
-            <div className="password-field">
-              <input
-                type={isPasswordVisible ? 'text' : 'password'}
+              <Typography component="label" htmlFor="password" color="white">
+                Senha
+              </Typography>
+              <TextField
                 id="password"
+                fullWidth
+                type={isPasswordVisible ? 'text' : 'password'}
+                name="password"
                 placeholder="Senha"
                 required
                 {...register('password')}
+                error={!!errors.password}
+                helperText={errors.password?.message}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment
+                      position="start"
+                      sx={{ color: 'primary.dark' }}
+                    >
+                      {isPasswordVisible ? (
+                        <MdLockOpen size={20} color="#22C55E" />
+                      ) : (
+                        <MdLock size={20} color="#22C55E" />
+                      )}
+                    </InputAdornment>
+                  ),
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        onClick={() => setIsPasswordVisible(!isPasswordVisible)}
+                        edge="end"
+                        sx={{ color: 'primary.dark' }}
+                      >
+                        {isPasswordVisible ? (
+                          <MdVisibility />
+                        ) : (
+                          <MdVisibilityOff />
+                        )}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                }}
               />
-              <button
-                type="button"
-                onClick={() => setIsPasswordVisible(!isPasswordVisible)}
-              >
-                {isPasswordVisible ? <EyeIcon /> : <EyeSlashIcon />}
-              </button>
-            </div>
-            {errors.password && (
-              <span className="field-error">{errors.password.message}</span>
-            )}
-          </label>
 
-          <label htmlFor="confirmPassword">
-            Confirmação da Senha
-            <div className="password-field">
-              <input
-                type={isConfirmPasswordVisible ? 'text' : 'password'}
+              <Typography
+                component="label"
+                htmlFor="confirmPassword"
+                color="white"
+              >
+                Confirmar senha
+              </Typography>
+              <TextField
                 id="confirmPassword"
+                fullWidth
+                name="confirmPassword"
+                type={isConfirmPasswordVisible ? 'text' : 'password'}
                 placeholder="Confirmação da Senha"
                 required
                 {...register('confirmPassword')}
+                error={!!errors.confirmPassword}
+                helperText={errors.confirmPassword?.message}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment
+                      position="start"
+                      sx={{ color: 'primary.dark' }}
+                    >
+                      {isConfirmPasswordVisible ? (
+                        <MdLockOpen size={20} color="#22C55E" />
+                      ) : (
+                        <MdLock size={20} color="#22C55E" />
+                      )}
+                    </InputAdornment>
+                  ),
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        onClick={() =>
+                          setIsConfirmPasswordVisible(!isConfirmPasswordVisible)
+                        }
+                        edge="end"
+                        sx={{ color: 'primary.dark' }}
+                      >
+                        {isConfirmPasswordVisible ? (
+                          <MdVisibility />
+                        ) : (
+                          <MdVisibilityOff />
+                        )}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                }}
               />
-              <button
-                type="button"
-                onClick={() =>
-                  setIsConfirmPasswordVisible(!isConfirmPasswordVisible)
-                }
+
+              <Box sx={{ py: 1 }}>
+                <FormControl error={!!errors.termsAccepted}>
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        id="termsAccepted"
+                        {...register('termsAccepted')}
+                        size="small"
+                      />
+                    }
+                    label={
+                      <Typography
+                        color="white"
+                        sx={{ fontSize: '0.8125rem', lineHeight: 1.4 }}
+                      >
+                        Aceito os{' '}
+                        <Box
+                          component={Link}
+                          to="/terms"
+                          sx={{
+                            color: 'primary.main',
+                            textDecoration: 'none',
+                          }}
+                        >
+                          Termos de uso{' '}
+                        </Box>
+                        e a{' '}
+                        <Box
+                          component={Link}
+                          to="/privacy"
+                          sx={{
+                            color: 'primary.main',
+                            textDecoration: 'none',
+                          }}
+                        >
+                          Política de Privacidade
+                        </Box>
+                      </Typography>
+                    }
+                    sx={{ alignItems: 'center', mx: 0 }}
+                  />
+                  {errors.termsAccepted && (
+                    <FormHelperText>
+                      {errors.termsAccepted?.message}
+                    </FormHelperText>
+                  )}
+                </FormControl>
+              </Box>
+
+              <Box
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: 2,
+                }}
               >
-                {isConfirmPasswordVisible ? <EyeIcon /> : <EyeSlashIcon />}
-              </button>
-            </div>
-            {errors.confirmPassword && (
-              <span className="field-error">
-                {errors.confirmPassword.message}
-              </span>
-            )}
-          </label>
-
-          <div className="checkbox">
-            <label>
-              <input
-                type="checkbox"
-                id="termsAccepted"
-                required
-                {...register('termsAccepted')}
-              />
-              <span>
-                Li e aceito os <Link to="/terms">Termos de Uso</Link> e a
-                <Link to="/privacy"> Política de Privacidade</Link>.
-              </span>
-            </label>
-            {errors.termsAccepted && (
-              <span className="field-error">
-                {errors.termsAccepted.message}
-              </span>
-            )}
-          </div>
-
-          <div className="buttons">
-            <Link to="/home">Voltar</Link>
-            <button type="submit">Criar Conta</button>
-          </div>
-        </form>
-      </main>
-    </div>
+                <Button
+                  fullWidth
+                  type="submit"
+                  variant="contained"
+                  startIcon={<MdPersonAdd size={20} />}
+                  sx={{ fontWeight: 'bold', minHeight: '46px' }}
+                >
+                  Criar conta
+                </Button>
+                <Typography>
+                  Já tem uma conta?{' '}
+                  <Box
+                    component={Link}
+                    to="/home"
+                    sx={{ color: 'primary.main', textDecoration: 'none' }}
+                  >
+                    Entrar
+                  </Box>
+                </Typography>
+              </Box>
+            </Stack>
+          </Box>
+        </Card>
+      </Box>
+    </Box>
   );
 }
 
