@@ -5,6 +5,7 @@ import HomeDesktop from '../../pages/Home/HomeDesktop';
 import AboutMobile from '../../pages/About/AboutMobile';
 import AboutDesktop from '../../pages/About/AboutDesktop';
 import RegisterMobile from '../../pages/Register/RegisterMobile';
+import RegisterDesktop from '../../pages/Register/RegisterDesktop';
 import ProtectedRoute from './ProtectedRoute';
 import ProfilePage from '../../pages/Profile/ProfilePage';
 
@@ -14,7 +15,12 @@ function AppRouter() {
       <Routes>
         <Route
           path="/register"
-          element={<PageSelector mobilePage={<RegisterMobile />} />}
+          element={
+            <PageSelector
+              mobilePage={<RegisterMobile />}
+              desktopPage={<RegisterDesktop />}
+            />
+          }
         />
         {/* <Route
           path="/verify-code"
