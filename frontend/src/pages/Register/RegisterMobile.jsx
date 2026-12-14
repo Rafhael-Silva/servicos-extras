@@ -108,7 +108,7 @@ function RegisterMobile() {
             justifyContent: 'space-between',
             alignItems: 'center',
             boxSizing: 'border-box',
-            px: { xs: 4, sm: 8 },
+            px: { xs: 4, sm: 6 },
             py: 0.75,
           }}
         >
@@ -118,7 +118,7 @@ function RegisterMobile() {
             alt="Serviços Extras"
             sx={{
               width: 'auto',
-              height: { xs: '55px', sm: '60px', md: '65px' },
+              height: '60px',
               flexShrink: 0,
               objectFit: 'contain',
               mixBlendMode: 'lighten',
@@ -130,9 +130,8 @@ function RegisterMobile() {
               fontWeight: 'bold',
               color: 'white',
               flexShrink: 0,
-              minHeight: '40px',
             }}
-            startIcon={<MdArrowBack size={18} color="#22C55E" />}
+            startIcon={<MdArrowBack size={20} color="#22C55E" />}
             onClick={() => navigate('/home')}
           >
             Voltar
@@ -146,9 +145,8 @@ function RegisterMobile() {
           width: '100%',
           maxWidth: '750px',
           mx: 'auto',
-          px: { xs: 4, sm: 8 },
-          pt: { xs: 2.5, sm: 4 },
-          pb: { xs: 4, sm: 5 },
+          px: { xs: 4, sm: 6 },
+          py: 4,
           boxSizing: 'border-box',
           display: 'flex',
           flexDirection: 'column',
@@ -256,7 +254,12 @@ function RegisterMobile() {
         >
           <Box component="form" onSubmit={handleSubmit(onSubmit)}>
             <Stack spacing={1.25}>
-              <Typography component="label" htmlFor="name" color="white">
+              <Typography
+                component="label"
+                htmlFor="name"
+                color="white"
+                variant="body2"
+              >
                 Nome completo
               </Typography>
               <TextField
@@ -282,7 +285,12 @@ function RegisterMobile() {
                 }}
               />
 
-              <Typography component="label" htmlFor="email" color="white">
+              <Typography
+                component="label"
+                htmlFor="email"
+                color="white"
+                variant="body2"
+              >
                 E-mail
               </Typography>
               <TextField
@@ -307,7 +315,12 @@ function RegisterMobile() {
                 }}
               />
 
-              <Typography component="label" htmlFor="birthDate" color="white">
+              <Typography
+                component="label"
+                htmlFor="birthDate"
+                color="white"
+                variant="body2"
+              >
                 Data de nascimento
               </Typography>
               <TextField
@@ -342,7 +355,12 @@ function RegisterMobile() {
               />
               {accountType === 'PERSON' && (
                 <>
-                  <Typography component="label" htmlFor="cpf" color="white">
+                  <Typography
+                    component="label"
+                    htmlFor="cpf"
+                    color="white"
+                    variant="body2"
+                  >
                     CPF
                   </Typography>
                   <TextField
@@ -372,7 +390,12 @@ function RegisterMobile() {
 
               {accountType === 'COMPANY' && (
                 <>
-                  <Typography component="label" htmlFor="cnpj" color="white">
+                  <Typography
+                    component="label"
+                    htmlFor="cnpj"
+                    color="white"
+                    variant="body2"
+                  >
                     CNPJ
                   </Typography>
                   <TextField
@@ -400,7 +423,12 @@ function RegisterMobile() {
                 </>
               )}
 
-              <Typography component="label" htmlFor="password" color="white">
+              <Typography
+                component="label"
+                htmlFor="password"
+                color="white"
+                variant="body2"
+              >
                 Senha
               </Typography>
               <TextField
@@ -430,6 +458,9 @@ function RegisterMobile() {
                     <InputAdornment position="end">
                       <IconButton
                         onClick={() => setIsPasswordVisible(!isPasswordVisible)}
+                        aria-label={
+                          isPasswordVisible ? 'Ocultar senha' : 'Mostrar senha'
+                        }
                         edge="end"
                         sx={{ color: 'primary.dark' }}
                       >
@@ -448,6 +479,7 @@ function RegisterMobile() {
                 component="label"
                 htmlFor="confirmPassword"
                 color="white"
+                variant="body2"
               >
                 Confirmar senha
               </Typography>
@@ -479,6 +511,11 @@ function RegisterMobile() {
                       <IconButton
                         onClick={() =>
                           setIsConfirmPasswordVisible(!isConfirmPasswordVisible)
+                        }
+                        aria-label={
+                          isConfirmPasswordVisible
+                            ? 'Ocultar senha'
+                            : 'Mostrar senha'
                         }
                         edge="end"
                         sx={{ color: 'primary.dark' }}
@@ -560,7 +597,7 @@ function RegisterMobile() {
                 >
                   Criar conta
                 </Button>
-                <Typography>
+                <Typography variant="body2">
                   Já tem uma conta?{' '}
                   <Box
                     component={Link}
