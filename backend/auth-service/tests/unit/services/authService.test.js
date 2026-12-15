@@ -778,6 +778,7 @@ describe('authService - startLogin', () => {
     );
     expect(userRepository.resetLoginAttempts).toHaveBeenCalledWith(mockUser.id);
     expect(result).toEqual({
+      verificationType: VerificationType.LOGIN,
       message: 'Código enviado com sucesso, verifique seu e-mail.',
     });
     expect(logger.info).toHaveBeenCalledWith(
@@ -879,6 +880,7 @@ describe('authService - startLogin', () => {
       }),
     );
     expect(result).toEqual({
+      verificationType: VerificationType.LOGIN,
       message: 'Código enviado com sucesso, verifique seu e-mail.',
     });
   });
@@ -918,7 +920,7 @@ describe('authService - startLogin', () => {
     );
     expect(verificationService.sendUserCode).not.toHaveBeenCalled();
   });
-  test('deve retornar erro caso o e-mail não esteja verificado.', async () => {
+  test('deve enviar código de verificação quando o e-mail não estiver verificado.', async () => {
     const mockUser = {
       id: 'user123',
       name: 'João',
@@ -935,12 +937,24 @@ describe('authService - startLogin', () => {
 
     userRepository.findLoginData.mockResolvedValue(mockUser);
 
-    await expect(
-      authService.startLogin(mockEmail, mockPassword),
-    ).rejects.toThrow('Verifique seu e-mail antes de realizar o login.');
+    bcrypt.compare.mockResolvedValue(true);
+    verificationService.sendUserCode.mockResolvedValue();
+    userRepository.resetLoginAttempts.mockResolvedValue();
+
+    const result = await authService.startLogin(mockEmail, mockPassword);
 
     expect(normalizeEmail).toHaveBeenCalledWith(mockEmail);
     expect(userRepository.findLoginData).toHaveBeenCalledWith(mockEmail);
+    expect(bcrypt.compare).toHaveBeenCalledWith(
+      mockPassword,
+      mockUser.passwordHash,
+    );
+    expect(verificationService.sendUserCode).toHaveBeenCalledTimes(1);
+    expect(verificationService.sendUserCode).toHaveBeenCalledWith(
+      mockUser,
+      VerificationType.EMAIL_VERIFICATION,
+    );
+    expect(userRepository.resetLoginAttempts).toHaveBeenCalledWith(mockUser.id);
     expect(logger.warn).toHaveBeenCalledWith(
       'Tentativa de login com e-mail não verificado.',
       expect.objectContaining({
@@ -948,9 +962,15 @@ describe('authService - startLogin', () => {
         email: mockUser.email,
       }),
     );
-    expect(bcrypt.compare).not.toHaveBeenCalled();
+    expect(logger.info).toHaveBeenCalledWith(
+      'Código enviado com sucesso.',
+      expect.objectContaining({ userId: mockUser.id }),
+    );
+    expect(result).toEqual({
+      verificationType: VerificationType.EMAIL_VERIFICATION,
+      message: 'Código enviado com sucesso, verifique seu e-mail.',
+    });
     expect(userRepository.unlockUser).not.toHaveBeenCalled();
-    expect(verificationService.sendUserCode).not.toHaveBeenCalled();
   });
   test('deve retornar erro caso a senha esteja incorreta.', async () => {
     const mockUser = {

@@ -310,6 +310,7 @@ describe('authController - startLogin', () => {
       json: jest.fn(),
     };
     const mockResponse = {
+      verificationType: 'LOGIN',
       message: 'Código enviado com sucesso, verifique seu e-mail.',
     };
 

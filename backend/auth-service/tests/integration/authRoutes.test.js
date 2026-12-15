@@ -533,9 +533,10 @@ describe('authRoutes - POST/start-login', () => {
       .send({ email: user.email, password });
 
     expect(response.status).toBe(200);
-    expect(response.body.message).toEqual(
-      'Código enviado com sucesso, verifique seu e-mail.',
-    );
+    expect(response.body).toEqual({
+      verificationType: VerificationType.LOGIN,
+      message: 'Código enviado com sucesso, verifique seu e-mail.',
+    });
   });
   test('deve retornar 400 quando algum parâmetro não for informado.', async () => {
     const response = await request(app)
@@ -557,13 +558,15 @@ describe('authRoutes - POST/start-login', () => {
     expect(response.status).toBe(401);
     expect(response.body).toEqual({ message: 'Credenciais inválidas.' });
   });
-  test('deve retornar 403 quando e-mail não estiver verificado.', async () => {
+  test('deve enviar código de verificação quando o e-mail não estiver verificado.', async () => {
+    const password = 'senha123';
+    const passwordHash = await bcrypt.hash(password, 10);
     const user = await prisma.user.create({
       data: {
         name: 'João',
         email: 'joao@example.com',
         cpf: '12345678900',
-        passwordHash: 'hash_fake',
+        passwordHash,
         emailVerified: false,
         accountType: AccountType.PERSON,
         birthDate: new Date('2000-05-19'),
@@ -576,11 +579,12 @@ describe('authRoutes - POST/start-login', () => {
 
     const response = await request(app)
       .post('/api/auth/start-login')
-      .send({ email: user.email, password: 'senhaFake' });
+      .send({ email: user.email, password });
 
-    expect(response.status).toBe(403);
+    expect(response.status).toBe(200);
     expect(response.body).toEqual({
-      message: 'Verifique seu e-mail antes de realizar o login.',
+      verificationType: VerificationType.EMAIL_VERIFICATION,
+      message: 'Código enviado com sucesso, verifique seu e-mail.',
     });
   });
 });

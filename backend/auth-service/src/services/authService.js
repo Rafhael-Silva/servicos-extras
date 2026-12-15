@@ -165,14 +165,6 @@ const startLogin = async (email, password) => {
     throw new AppError('Conta temporariamente bloqueada.', 403);
   }
 
-  if (!user.emailVerified) {
-    logger.warn('Tentativa de login com e-mail não verificado.', {
-      userId: user.id,
-      email: normalizedEmail,
-    });
-    throw new AppError('Verifique seu e-mail antes de realizar o login.', 403);
-  }
-
   const isPasswordValid = await bcrypt.compare(
     normalizedPassword,
     user.passwordHash,
@@ -200,6 +192,37 @@ const startLogin = async (email, password) => {
     throw new AppError('Credenciais inválidas.', 401);
   }
 
+  if (!user.emailVerified) {
+    logger.warn('Tentativa de login com e-mail não verificado.', {
+      userId: user.id,
+      email: normalizedEmail,
+    });
+    try {
+      await verificationService.sendUserCode(
+        user,
+        VerificationType.EMAIL_VERIFICATION,
+      );
+
+      await userRepository.resetLoginAttempts(user.id);
+
+      logger.info('Código enviado com sucesso.', { userId: user.id });
+
+      return {
+        verificationType: VerificationType.EMAIL_VERIFICATION,
+        message: 'Código enviado com sucesso, verifique seu e-mail.',
+      };
+    } catch (error) {
+      logger.error('Erro ao tentar enviar código', {
+        userId: user.id,
+        error: error.message,
+      });
+      throw new AppError(
+        'Erro interno ao tentar enviar código, tente novamente.',
+        500,
+      );
+    }
+  }
+
   try {
     await verificationService.sendUserCode(user, VerificationType.LOGIN);
   } catch (error) {
@@ -218,6 +241,7 @@ const startLogin = async (email, password) => {
   logger.info('Código enviado com sucesso.', { userId: user.id });
 
   return {
+    verificationType: VerificationType.LOGIN,
     message: 'Código enviado com sucesso, verifique seu e-mail.',
   };
 };
