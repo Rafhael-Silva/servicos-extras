@@ -69,7 +69,7 @@ async function startLogin({ email, password }) {
     password,
   });
 
-  return response.data.message;
+  return response.data;
 }
 
 async function finalizeLogin(verificationToken) {

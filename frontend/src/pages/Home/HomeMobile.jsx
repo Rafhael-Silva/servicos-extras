@@ -48,7 +48,7 @@ function HomeMobile() {
     event.preventDefault();
 
     try {
-      await startLogin({ email, password });
+      const result = await startLogin({ email, password });
 
       if (remember === true) {
         localStorage.setItem(REMEMBERED_EMAIL_KEY, email);
@@ -56,7 +56,12 @@ function HomeMobile() {
         localStorage.removeItem(REMEMBERED_EMAIL_KEY);
       }
 
-      navigate('/verify-code');
+      navigate('/verify-code', {
+        state: {
+          verificationType: result.verificationType,
+          email,
+        },
+      });
     } catch (error) {
       if (error.response) {
         toast.error(error.response.data.message);
