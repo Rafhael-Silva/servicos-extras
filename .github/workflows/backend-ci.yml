@@ -6,16 +6,37 @@ on:
       - main
     paths:
       - "backend/**"
+      - ".github/workflows/backend-ci.yml"
 
   pull_request:
     branches:
       - main
     paths:
       - "backend/**"
+      - ".github/workflows/backend-ci.yml"
 
 jobs:
   auth-service:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: auth_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d auth_db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/auth_db?schema=public
+      ACCESS_TOKEN_SECRET: ci-access-token-secret
+      REFRESH_TOKEN_SECRET: ci-refresh-token-secret
+      VERIFICATION_TOKEN_SECRET: ci-verification-token-secret
 
     steps:
       - name: Checkout repository
@@ -30,12 +51,48 @@ jobs:
         working-directory: backend/auth-service
         run: npm ci
 
+      - name: Generate Prisma Client
+        working-directory: backend/auth-service
+        run: npx prisma generate
+
+      - name: Apply database migrations
+        working-directory: backend/auth-service
+        run: npx prisma migrate deploy
+
       - name: Run auth-service tests
         working-directory: backend/auth-service
         run: npm test
 
   user-service:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: user_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d user_db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      localstack:
+        image: localstack/localstack:latest
+        env:
+          SERVICES: s3
+          LOCALSTACK_AUTH_TOKEN: ${{ secrets.LOCALSTACK_AUTH_TOKEN }}
+        ports:
+          - 4566:4566
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/user_db?schema=public
+      AWS_ENDPOINT: http://localhost:4566
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_S3_BUCKET: user-service-files
 
     steps:
       - name: Checkout repository
@@ -49,6 +106,17 @@ jobs:
       - name: Install user-service dependencies
         working-directory: backend/user-service
         run: npm ci
+
+      - name: Generate Prisma Client
+        working-directory: backend/user-service
+        run: npx prisma generate
+
+      - name: Create S3 bucket in LocalStack
+        run: aws s3api create-bucket --bucket "$AWS_S3_BUCKET" --endpoint-url "$AWS_ENDPOINT" --region "$AWS_REGION"
+
+      - name: Apply database migrations
+        working-directory: backend/user-service
+        run: npx prisma migrate deploy
 
       - name: Run user-service tests
         working-directory: backend/user-service
